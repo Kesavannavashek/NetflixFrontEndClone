@@ -16,18 +16,42 @@
   }
 }
 
+
+@keyframes roll {
+ /*  0%{transform: rotate(0deg);}
+  25%{transform: rotate(-45deg);}
+  50%{transform: rotate(45deg);}
+  75%{transform: rotate(0deg);} */
+  0%,10%{transform: rotate(0deg);}
+  10%,20%{transform: rotate(-10deg);}
+  20%,30%{transform: rotate(10deg);}
+  30%,40%{transform: rotate(0deg);}
+  60%,70%{transform: rotate(0deg);}
+  70%,80%{transform: rotate(-10deg);}
+  80%,90%{transform: rotate(10deg);}
+  90%,100%{transform: rotate(0deg);}
+  
+}
+
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: rgb(0, 0, 0)
+  
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  } 
+  .b-shadow{
+    box-shadow: 0 -10px 10px -5px rgb(255, 255, 255);
   }
+  .key-frame{
+    animation: scale ease-in-out 3s;
+  }
+
+  .rotate-45{
+      animation: roll ease-in-out 2s  infinite;
+  }
+
 }
